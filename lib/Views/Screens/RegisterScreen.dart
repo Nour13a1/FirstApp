@@ -182,9 +182,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: DropdownButtonFormField(
                         value: countryCode,
                         items: [
-                          DropdownMenuItem(value: "+967", child: Text("+967 Yemen")),
-                          DropdownMenuItem(value: "+966", child: Text("+966 KSA")),
-                          DropdownMenuItem(value: "+971", child: Text("+971 UAE")),
+                          DropdownMenuItem(value: "+967", child: Text("+967")),
+                          DropdownMenuItem(value: "+966", child: Text("+966")),
+                          DropdownMenuItem(value: "+971", child: Text("+971")),
                         ],
                         onChanged: (x) {
                           setState(() {
