@@ -333,8 +333,150 @@ class AuthVM extends ChangeNotifier{
       notifyListeners();
     }
   }
-  resetpassword(){}
+
  // register(){}
 
+/*  Future<String> resetPassword(String email) async {
+    try {
 
+      Dio dio = Dio();
+      final  Response<dynamic> response = await dio.post(
+          'https://yemensooq.dev-options.com/api/auth/forgot-password',
+      );
+
+
+      if (response.statusCode == 200) {
+        return 'success';
+      } else {
+        return 'Failed to send reset email. Please try again.';
+      }
+    } catch (e) {
+      return 'Network error. Please check your connection.';
+    }
+  }*/
+  Future<String> resetPassword(String email) async {
+    print('📧 Sending reset request for: $email');
+
+    try {
+      Dio dio = Dio();
+
+      // Add logging to see the actual request
+      dio.interceptors.add(LogInterceptor(
+        requestBody: true,
+        responseBody: true,
+      ));
+
+      final Response<dynamic> response = await dio.post(
+        'https://yemensooq.dev-options.com/api/auth/forgot-password',
+        data: {
+          'email': email, // NOT "\"$email\""
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+        ),
+      );
+
+      print('📊 Response Status: ${response.statusCode}');
+      print('📦 Response Data: ${response.data}');
+
+      if (response.statusCode == 200) {
+        // Check the actual response
+        if (response.data is Map) {
+          final data = response.data as Map<String, dynamic>;
+
+          if (data.containsKey('message') &&
+              data['message'].toString().toLowerCase().contains('sent')) {
+            return 'success';
+          }
+
+          // If there's any success indicator
+          if (data.containsKey('success') && data['success'] == true) {
+            return 'success';
+          }
+        }
+        return 'success'; // Assume success on 200
+      } else {
+        // Handle errors
+        if (response.data is Map && response.data.containsKey('message')) {
+          return response.data['message'].toString();
+        }
+        return 'Failed with status ${response.statusCode}';
+      }
+    } on DioException catch (e) {
+      print('❌ Dio Error: ${e.message}');
+
+      if (e.response != null) {
+        print('📊 Error Status: ${e.response!.statusCode}');
+        print('📦 Error Data: ${e.response!.data}');
+
+        if (e.response!.data is Map && e.response!.data.containsKey('message')) {
+          return e.response!.data['message'].toString();
+        }
+      }
+
+      return 'Network error: ${e.message}';
+    } catch (e) {
+      print('💥 Unexpected error: $e');
+      return 'An unexpected error occurred';
+    }
+  }
+/*  Future<String?> resetPassword(String email) async {
+    try {
+      Dio dio = Dio();
+      final Response<dynamic> response = await dio.post(
+        'https://yemensooq.dev-options.com/api/auth/forgot-password',
+        data: FormData.fromMap({
+          'email': email,
+        }),
+        options: Options(
+          headers: {
+            'Accept': 'application/json',
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        return 'success';
+      } else {
+        return response.data['message']?.toString() ??
+            'Failed to send reset email. Please try again.';
+      }
+    } on DioException catch (e) {
+      // ... same error handling as above ...
+    }
+  }*/
+  // Add this method to your AuthVM class
+  Future<String> submitResetPassword({
+    required String email,
+    required String token,
+    required String password,
+    required String passwordConfirmation,
+  }) async {
+    try {
+      Dio dio = Dio();
+
+      final response = await dio.post(
+        'https://yemensooq.dev-options.com/api/auth/reset-password',
+        data: {
+          'email': email,
+          'token': token,
+          'password': password,
+          'password_confirmation': passwordConfirmation,
+        },
+      );
+
+   //   final responseData = jsonDecode(response.body);
+
+      if (response.statusCode == 200) {
+        return 'success';
+      } else{
+        return 'Error';
+
+    }} catch (e) {
+      return 'Network error. Please check your connection.';
+    }
+  }
 }

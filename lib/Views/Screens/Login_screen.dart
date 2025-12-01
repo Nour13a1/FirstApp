@@ -1,10 +1,12 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:untitled/Core/viewmodels/Auth_vm.dart';
 import 'package:untitled/Views/Screens/HomeScreen.dart';
 import 'RegisterScreen.dart';
 import 'app_textformfield.dart';
+import 'forget_password_screen.dart';
 
-class Login extends StatelessWidget {
+class LoginScreen extends StatelessWidget {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final AuthVM auth = AuthVM();
@@ -17,7 +19,7 @@ class Login extends StatelessWidget {
           icon: Icon(Icons.arrow_back, color: Colors.brown),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text("Login", style: TextStyle(color: Colors.brown)),
+        title: Text("login".tr(), style: TextStyle(color: Colors.brown)),
         backgroundColor: Colors.white,
         elevation: 0,
       ),
@@ -29,7 +31,7 @@ class Login extends StatelessWidget {
               width: double.infinity,
               margin: EdgeInsets.only(top: 40, bottom: 20),
               child: Text(
-                "Welcome Back",
+                "welcome_back".tr(),
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
@@ -44,16 +46,38 @@ class Login extends StatelessWidget {
                 child: Column(
                   children: [
                     AppTextformfield(
-                      label: "Email",
+                      label: "Email".tr(),
                       controller: emailController,
                       keyboardType: TextInputType.emailAddress,
                     ),
                     SizedBox(height: 20),
                     AppTextformfield(
-                      label: "Password",
+                      label: "Password".tr(),
                       hint: 'your password',
                       ispassword: true,
                       controller: passwordController,
+
+
+                    ),
+
+                    SizedBox(height: 10),
+                    Container(
+                      width: double.infinity,
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () {
+                          // TODO: Navigate to forget password screen
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => ForgotPasswordScreen()));
+
+                        },
+                        child: Text(
+                          "forgot_password".tr(),
+                          style: TextStyle(
+                            color: Colors.brown,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
+                      ),
                     ),
                     SizedBox(height: 10),
                     Container(
@@ -128,7 +152,7 @@ class Login extends StatelessWidget {
                           backgroundColor: Colors.brown,
                           foregroundColor: Colors.white,
                         ),
-                        child: Text("Login"),
+                        child: Text("login".tr()),
                       ),
                     ),
                   ],
@@ -136,13 +160,13 @@ class Login extends StatelessWidget {
               ),
             ),
 
-            // Register link
+
             Container(
               margin: EdgeInsets.symmetric(vertical: 20),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text("Don't have an account?"),
+                  Text("DontHaveAccount").tr(),
                   SizedBox(width: 8),
                   GestureDetector(
                     onTap: () {
@@ -152,7 +176,7 @@ class Login extends StatelessWidget {
                       );
                     },
                     child: Text(
-                      'Register',
+                      'Register'.tr(),
                       style: TextStyle(
                         color: Colors.blue,
                         fontWeight: FontWeight.bold,

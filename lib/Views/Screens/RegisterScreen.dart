@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -35,7 +36,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Register'),
+        title: Text('Register').tr(),
         backgroundColor: Colors.brown,
         foregroundColor: Colors.white,
       ),
@@ -67,7 +68,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             children: [
                               Icon(Icons.add_a_photo, size: 30, color: Colors.grey),
                               SizedBox(height: 5),
-                              Text("Add Photo*",
+                              Text("AddPhoto".tr(),
                                   style: TextStyle(fontSize: 12),
                                   textAlign: TextAlign.center),
                             ],
@@ -81,7 +82,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       SizedBox(height: 5),
                       if (imagepath == null)
                         Text(
-                          "Profile picture is required",
+                          "PictureRequired".tr(),
                           style: TextStyle(fontSize: 12, color: Colors.red),
                         ),
                     ],
@@ -94,7 +95,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     Expanded(
                       child: AppTextformfield(
-                        label: "First Name *",
+                        label: "FirstName".tr(),
                         controller: nameTXTController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -107,7 +108,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     SizedBox(width: 10),
                     Expanded(
                       child: AppTextformfield(
-                        label: "Last Name *",
+                        label: "LastName".tr(),
                         controller: surnameTXTController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -123,7 +124,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // Email
                 AppTextformfield(
-                  label: "Email *",
+                  label: "Email".tr(),
                   controller: emailTXTController,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
@@ -140,7 +141,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // Password
                 AppTextformfield(
-                  label: "Password *",
+                  label: "Password".tr(),
                   hint: 'Enter your password',
                   ispassword: true,
                   controller: passwordTXTController,
@@ -158,7 +159,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // Confirm Password
                 AppTextformfield(
-                  label: "Confirm Password *",
+                  label: "confirmPassword".tr(),
                   hint: 'Confirm your password',
                   ispassword: true,
                   controller: confirmPasswordTXTController,
@@ -192,7 +193,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           });
                         },
                         decoration: InputDecoration(
-                          labelText: "Code",
+                          labelText: "Code".tr(),
                           border: OutlineInputBorder(),
                         ),
                       ),
@@ -200,7 +201,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     SizedBox(width: 10),
                     Expanded(
                       child: AppTextformfield(
-                        label: "Phone Number *",
+                        label: "PhoneNumber".tr(),
                         controller: phoneTXTController,
                         keyboardType: TextInputType.phone,
                         validator: (value) {
@@ -220,7 +221,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // Gender
                 Text(
-                  "Gender *",
+                  "Gender".tr(),
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                 ),
                 SizedBox(height: 10),
@@ -235,7 +236,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           });
                         }
                     ),
-                    Text("Male"),
+                    Text("Male").tr(),
                     SizedBox(width: 20),
                     Radio(
                         value: "female",
@@ -246,7 +247,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           });
                         }
                     ),
-                    Text("Female"),
+                    Text("Female").tr(),
                   ],
                 ),
                 SizedBox(height: 20),
@@ -262,7 +263,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     child: Text(
                         selectedBirthdate == null
-                            ? "Select Birthdate (Optional)"
+                            ? "SelectBirthday".tr()
                             : "Birthdate: ${selectedBirthdate!.toLocal().toString().split(' ')[0]}"
                     ),
                   ),
@@ -271,16 +272,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // City Dropdown
                 DropdownButtonFormField(
-                  hint: Text("Select your city *"),
+                  hint: Text("SelectYourCity").tr(),
                   isExpanded: true,
                   value: selectedCity,
                   items: [
-                    DropdownMenuItem(value: "sanaa", child: Text("Sana'a")),
-                    DropdownMenuItem(value: "aden", child: Text("Aden")),
-                    DropdownMenuItem(value: "taiz", child: Text("Taiz")),
-                    DropdownMenuItem(value: "hodeidah", child: Text("Hodeidah")),
-                    DropdownMenuItem(value: "ibb", child: Text("Ibb")),
-                    DropdownMenuItem(value: "hadramout", child: Text("Hadramout")),
+                    DropdownMenuItem(value: "sanaa", child: Text("Sana'a").tr()),
+                    DropdownMenuItem(value: "aden", child: Text("Aden").tr()),
+                    DropdownMenuItem(value: "taiz", child: Text("Taiz").tr()),
+                    DropdownMenuItem(value: "hodeidah", child: Text("Hodeidah").tr()),
+                    DropdownMenuItem(value: "ibb", child: Text("Ibb").tr()),
+                    DropdownMenuItem(value: "hadramout", child: Text("Hadramout").tr()),
                   ],
                   onChanged: (x) {
                     setState(() {
@@ -313,7 +314,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           _showTermsDialog();
                         },
                         child: Text(
-                          "I accept the terms and conditions *",
+                          "IAcceptTheTermsAndConditions".tr(),
                           style: TextStyle(
                             color: Colors.blue,
                             decoration: TextDecoration.underline,
@@ -338,7 +339,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       foregroundColor: Colors.white,
                     ),
                     child: Text(
-                      "Create Account",
+                      "CreateAccount".tr(),
                       style: TextStyle(fontSize: 16, color: Colors.white),
                     ),
                   ),
@@ -350,7 +351,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    child: Text("Already have an account? Login"),
+                    child: Text("AlreadyhaveAccountLogin").tr(),
                   ),
                 ),
               ],
@@ -394,7 +395,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             children: <Widget>[
               ListTile(
                 leading: Icon(Icons.photo_camera),
-                title: Text('Take Photo'),
+                title: Text('TakePhoto').tr(),
                 onTap: () {
                   Navigator.pop(context);
                   _getImage(ImageSource.camera);
@@ -402,7 +403,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               ListTile(
                 leading: Icon(Icons.photo_library),
-                title: Text('Choose from Gallery'),
+                title: Text('ChoosefromGallery').tr(),
                 onTap: () {
                   Navigator.pop(context);
                   _getImage(ImageSource.gallery);

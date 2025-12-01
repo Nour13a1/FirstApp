@@ -1,4 +1,5 @@
 // Views/Screens/cart_screen.dart
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 //import 'package:untitled/Core/models/cart_item.dart';
@@ -11,7 +12,7 @@ class CartScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Shopping Cart'),
+        title: Text('ShoppingCart'.tr()),
         backgroundColor: Colors.white,
         foregroundColor: Colors.brown,
       ),
@@ -25,12 +26,12 @@ class CartScreen extends StatelessWidget {
                   Icon(Icons.shopping_cart_outlined, size: 80, color: Colors.grey),
                   SizedBox(height: 16),
                   Text(
-                    'Your cart is empty',
+                    'CartEmpty'.tr(),
                     style: TextStyle(fontSize: 18, color: Colors.grey),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Add some products to get started',
+                    'AddProductToCart'.tr(),
                     style: TextStyle(color: Colors.grey),
                   ),
                 ],

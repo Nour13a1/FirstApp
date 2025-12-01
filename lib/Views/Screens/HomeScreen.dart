@@ -6,13 +6,15 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:untitled/Core/models/product.dart';
 import 'package:untitled/Core/viewmodels/Auth_vm.dart';
+import 'package:untitled/Views/Screens/add_product_screen.dart';
+import 'package:untitled/Views/Screens/map_screen.dart';
 import 'package:untitled/Views/Screens/product_details.dart';
 import 'package:untitled/Views/Screens/settings_screen.dart';
 
 import '../../Core/models/category.dart';
 import '../../Core/viewmodels/cart_vm.dart';
 import '../../Core/viewmodels/products_vm.dart';
-import 'Login.dart';
+import 'Login_screen.dart';
 import 'cart_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -21,7 +23,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
+  bool isFavorite = false;
   @override
   void initState() {
     super.initState();
@@ -102,7 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => Login()),
+                      MaterialPageRoute(builder: (context) => LoginScreen()),
                     );
                   },
                   icon: Icon(Icons.login));
@@ -133,6 +135,17 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // Navigate to Add Product Screen
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => AddProductScreen()),
+          );
+        },
+        child: Icon(Icons.add), // Basic add icon
+        tooltip: 'Add Product',
       ),
       bottomNavigationBar: _buildBottomNavigationBar(),
     );
@@ -270,6 +283,17 @@ class _HomeScreenState extends State<HomeScreen> {
               // Navigate to profile
             },
           ),
+          ListTile(
+            title: Text("location".tr()),
+            leading: Icon(Icons.location_on_sharp, color: Colors.brown),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => MapScreen()),
+              );
+            },
+          ),
           Consumer<AuthVM>(
             builder: (context, authVM, child) {
               return authVM.checkAuth()
@@ -287,7 +311,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => Login()),
+                    MaterialPageRoute(builder: (context) => LoginScreen()),
                   );
                 },
               );
@@ -430,9 +454,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           child: Center(
-            child: Text(
-              "Featured Products",
-              style: TextStyle(
+          /*  child: Text(
+             // "Featured Products",
+              *//*style: TextStyle(
                 color: Colors.white,
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -443,8 +467,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     offset: Offset(2, 2),
                   ),
                 ],
-              ),
-            ),
+              ),*//*
+            ),*/
           ),
         );
       }).toList(),
@@ -694,7 +718,8 @@ class _HomeScreenState extends State<HomeScreen> {
           Icon(Icons.inventory_2_outlined, size: 64, color: Colors.grey),
           SizedBox(height: 16),
           Text(
-            "No products available",
+          //  "No products available",
+            "NoProdAva".tr(),
             style: TextStyle(fontSize: 18, color: Colors.grey),
           ),
           SizedBox(height: 16),
@@ -702,7 +727,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () {
               productsVM.getAllProducts();
             },
-            child: Text("Load Products"),
+            child: Text("loadProdcuts".tr(),),
           ),
         ],
       ),
@@ -812,10 +837,18 @@ class _HomeScreenState extends State<HomeScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
         IconButton(
-          icon: const Icon(Icons.favorite_outline, size: 18),
-          onPressed: () {},
-          padding: EdgeInsets.zero,
-          constraints: const BoxConstraints(),
+        icon: Icon(
+        isFavorite ? Icons.favorite : Icons.favorite_outline,
+          size: 18,
+          color: isFavorite ? Colors.red : null,
+        ),
+        onPressed: () {
+        setState(() {
+        isFavorite = !isFavorite;
+        });
+        },
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints(),
         ),
         Consumer<CartVM>(
           builder: (context, cartVM, child) {
